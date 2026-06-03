@@ -1,1 +1,19 @@
-<p>restaurant-list works!</p>
+@if (isLoading()) {
+  <div class="spin-wrap">
+    <nz-spin nzSimple nzSize="large" />
+  </div>
+} @else {
+  <div class="page">
+    <div class="card-grid">
+      @for (r of restaurantList(); track r.id) {
+        <nz-card class="restaurant-card" [nzCover]="cover" [nzTitle]="r.name">
+          <p>⭐ {{ r.rating }} &middot; {{ r.cuisine }}</p>
+          <p>🚴 {{ r.deliveryTime }} min</p>
+          <ng-template #cover>
+            <img class="card-cover" [src]="r.image" [alt]="r.name" />
+          </ng-template>
+        </nz-card>
+      }
+    </div>
+  </div>
+}

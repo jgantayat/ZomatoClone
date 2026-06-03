@@ -1,6 +1,6 @@
-import { Restaurant } from './../../../core/models/restaurant';
+import { Restaurant } from '../../core/models/restaurant';
 import { RestaurantActions } from './restaurants.actions';
-import { RestaurantService } from './../../../core/services/restaurant';
+import { RestaurantService } from '../../core/services/restaurant';
 import { inject, Injectable } from '@angular/core';
 import { State, Action, StateContext } from '@ngxs/store';
 import { catchError, of, tap, throwError } from 'rxjs';
