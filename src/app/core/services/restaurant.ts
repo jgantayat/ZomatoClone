@@ -8,8 +8,10 @@ import { Restaurant } from '../models/restaurant';
 })
 export class RestaurantService {
 
+
+
   private apiUrl = '/api';
-  private httpClient = inject(HttpClient);
+    private httpClient = inject(HttpClient);
 
   getAllRestaurants(): Observable<Restaurant[]>{
     return this.httpClient.get<Restaurant[]>(`${this.apiUrl}/restaurants`)

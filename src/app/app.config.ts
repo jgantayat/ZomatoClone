@@ -2,9 +2,9 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessC
 import { provideRouter } from '@angular/router';
 import { provideNzI18n, en_US } from 'ng-zorro-antd/i18n';
 import { routes } from './app.routes';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { provideStore } from '@ngxs/store';
-import { RestaurantState } from './features/restaurants/state/restaurants.state';
+import { RestaurantState } from './shared/state/restaurants.state';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 
@@ -13,7 +13,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes), 
     provideZonelessChangeDetection(),
-    provideHttpClient(),
+    provideHttpClient(withFetch()),
     provideAnimationsAsync(),
     provideNzI18n(en_US),
     provideStore([RestaurantState], {

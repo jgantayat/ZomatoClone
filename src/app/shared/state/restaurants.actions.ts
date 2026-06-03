@@ -1,4 +1,4 @@
-import { Restaurant } from "../../../core/models/restaurant";
+import { Restaurant } from "../../core/models/restaurant";
 
 export namespace RestaurantActions {
     export class LoadAll {
