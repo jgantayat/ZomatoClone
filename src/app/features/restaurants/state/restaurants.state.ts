@@ -2,7 +2,7 @@ import { Restaurant } from './../../../core/models/restaurant';
 import { RestaurantActions } from './restaurants.actions';
 import { RestaurantService } from './../../../core/services/restaurant';
 import { inject, Injectable } from '@angular/core';
-import { State, Action,StateContext } from '@ngxs/store';
+import { State, Action, StateContext } from '@ngxs/store';
 import { catchError, of, tap, throwError } from 'rxjs';
 
 export interface RestaurantStateModel {
@@ -45,6 +45,21 @@ export class RestaurantState {
                     return of([]);
                 })
             )
+    }
+
+    @Action(RestaurantActions.LoadOne)
+    loadOne(ctx: StateContext<RestaurantStateModel>, action: RestaurantActions.LoadOne) {
+        ctx.patchState({
+            isLoading: true
+        })
+        return this.RestaurantService.getRestaurantById(action.id).pipe(
+            tap(restaurant => {
+                ctx.patchState({
+                    selected: restaurant,
+                    isLoading: false
+                })
+            })
+        )
     }
 }
 
