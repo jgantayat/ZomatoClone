@@ -1,4 +1,4 @@
-@if (isLoading()) {
+<!-- @if (isLoading()) {
   <div class="spin-wrap">
     <nz-spin nzSimple nzSize="large" />
   </div>
@@ -16,4 +16,33 @@
       }
     </div>
   </div>
-}
+} -->
+
+
+<!-- Cuisine filter -->
+    <!-- <nz-select [(ngModel)]="cuisine" nzPlaceHolder="Filter by cuisine" style="width: 200px">
+      <nz-option nzValue="" nzLabel="All"></nz-option>
+      <nz-option nzValue="Indian" nzLabel="Indian"></nz-option>
+      <nz-option nzValue="Italian" nzLabel="Italian"></nz-option>
+      <nz-option nzValue="Japanese" nzLabel="Japanese"></nz-option>
+    </nz-select> -->
+
+    @if (isLoading()) {
+      <nz-spin nzSimple />
+    } @else if (filtered().length === 0) {
+      <nz-empty />
+    } @else {
+      <h2>⭐ Top Rated</h2>
+      <div class="grid">
+        @for (r of topRated(); track r.id) {
+          <nz-card [nzTitle]="r.name">⭐ {{ r.rating }} · {{ r.cuisine }}</nz-card>
+        }
+      </div>
+
+      <h2>🍽️ All Open Restaurants</h2>
+      <div class="grid">
+        @for (r of filtered(); track r.id) {
+          <nz-card [nzTitle]="r.name">{{ r.cuisine }} · ⭐ {{ r.rating }}</nz-card>
+        }
+      </div>
+    }
