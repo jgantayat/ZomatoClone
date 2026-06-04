@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { catchError, Observable, of } from 'rxjs';
-import { Restaurant } from '../models/restaurant';
+import { Restaurant } from '../../store/restaurant/restaurant.model';
+// import { Restaurant } from '../models/restaurant';
 
 @Injectable({
   providedIn: 'root',

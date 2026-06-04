@@ -1,4 +1,4 @@
-.page {
+/* .page {
   padding: 24px;
 }
 
@@ -22,4 +22,11 @@
 
 .restaurant-card {
   height: 100%;
+} */
+
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
 }
