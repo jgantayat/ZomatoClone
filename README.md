@@ -15,6 +15,20 @@ A complete, day-by-day learning plan to master **NGXS state management** by buil
 
 ---
 
+## 🚀 Getting Started
+
+```bash
+npm install
+npm run api        # mock REST API via json-server at http://localhost:3000
+npm start          # dev server at http://localhost:4200
+npm test           # run unit tests with Vitest
+npm run build      # production build → dist/
+```
+
+> The dev server proxies `/api/*` to `http://localhost:3000` — start json-server first.
+
+---
+
 ## 🗺️ The 10-Day Roadmap
 
 | Day | Focus | File |
@@ -32,24 +46,44 @@ A complete, day-by-day learning plan to master **NGXS state management** by buil
 
 ---
 
-## 📂 Final Project Structure
+## 📂 Current Project Structure
 
 ```
 zomato-clone/
-├── db.json                              # json-server database
+├── db.json                                    # json-server database (6 restaurants)
+├── proxy.config.json                          # /api → localhost:3000 rewrite
 ├── src/app/
 │   ├── core/
-│   │   ├── models/                      # Restaurant, MenuItem, Cart, Order, User
-│   │   └── services/                    # HTTP services
-│   ├── shared/state/                    # Global states (auth, cart)
+│   │   ├── models/                            # Legacy types (being migrated to store/)
+│   │   └── services/                          # RestaurantService (HttpClient)
+│   ├── store/
+│   │   └── restaurant/
+│   │       ├── restaurant.model.ts            # Restaurant interface + StateModel
+│   │       ├── restaurants.actions.ts         # LoadAll, LoadOne, LoadAllSucceeded, LoadFailed
+│   │       ├── restaurants.state.ts           # @State + @Selector methods + @Action handlers
+│   │       └── restaurant-queries.ts          # createSelector() dynamic queries
 │   ├── features/
-│   │   ├── restaurants/state/
-│   │   ├── menu/state/
-│   │   ├── cart/state/
-│   │   ├── orders/state/
-│   │   └── user/state/
-│   └── app.config.ts                    # provideStore + plugins
+│   │   └── restaurants/
+│   │       ├── restaurant-list/               # Main listing page (Days 1–3)
+│   │       └── restaurant-dashboard/          # Scaffolded (future)
+│   ├── app.routes.ts                          # Lazy-loaded routes
+│   └── app.config.ts                          # provideStore, provideHttpClient, NG-ZORRO
 ```
+
+---
+
+## 🧠 NGXS Concepts Covered So Far
+
+| Day | Concept | Where |
+|-----|---------|-------|
+| 1 | `@State`, `@Injectable`, state defaults | `restaurants.state.ts` |
+| 1 | `provideStore([...states])` | `app.config.ts` |
+| 2 | `@Action`, `StateContext.patchState` | `restaurants.state.ts` |
+| 2 | `store.dispatch()`, async actions with RxJS | `restaurant-list.ts` |
+| 3 | `@Selector()` — primitive & joined selectors | `restaurants.state.ts` |
+| 3 | `store.selectSignal()` — reactive signal from selector | `restaurant-list.ts` |
+| 3 | `createSelector()` — per-argument memoised factory | `restaurant-queries.ts` |
+| 3 | `computed()` — Angular signal bridging lazy selector | `restaurant-list.ts` |
 
 ---
 
@@ -74,9 +108,9 @@ zomato-clone/
 
 ## 📊 Progress Tracker
 
-- [ ] Day 1 — Foundation
-- [ ] Day 2 — Actions & Dispatch
-- [ ] Day 3 — Selectors
+- [x] Day 1 — Foundation
+- [x] Day 2 — Actions & Dispatch
+- [x] Day 3 — Selectors
 - [ ] Day 4 — State Operators
 - [ ] Day 5 — Plugins Part 1
 - [ ] Day 6 — Plugins Part 2
