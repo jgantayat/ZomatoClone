@@ -19,4 +19,16 @@ export class RestaurantQueries {
         );
     }
 
+    /**
+ * Restaurants priced within a given range.
+ * Demonstrates createSelector with multiple parameters.
+ */
+    byPriceRange(min: number, max: number) {
+        return createSelector(
+            [RestaurantState.list],
+            (list: Restaurant[]) =>
+                list.filter(r => r.priceLevel >= min && r.priceLevel <= max)
+        );
+    }
+
 }
