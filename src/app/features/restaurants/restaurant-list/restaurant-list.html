@@ -27,7 +27,7 @@
       <nz-option nzValue="Japanese" nzLabel="Japanese"></nz-option>
     </nz-select> -->
 
-    @if (isLoading()) {
+    <!-- @if (isLoading()) {
       <nz-spin nzSimple />
     } @else if (filtered().length === 0) {
       <nz-empty />
@@ -45,4 +45,51 @@
           <nz-card [nzTitle]="r.name">{{ r.cuisine }} · ⭐ {{ r.rating }}</nz-card>
         }
       </div>
+    } -->
+
+
+    <!-- src/app/features/restaurants/restaurant-list.component.html -->
+
+<div class="restaurant-list">
+
+  @if (error()) {
+    <nz-alert
+      nzType="error"
+      [nzMessage]="error()!"
+      nzShowIcon
+      class="error-banner">
+    </nz-alert>
+  }
+
+  <nz-spin [nzSpinning]="loading()" nzTip="Loading restaurants...">
+
+    <h2>Restaurants ({{ count() }})</h2>
+
+    <nz-list
+      [nzDataSource]="restaurants()"
+      [nzRenderItem]="itemTpl"
+      nzBordered>
+    </nz-list>
+
+    <ng-template #itemTpl let-restaurant>
+      <nz-list-item>
+        <nz-list-item-meta
+          [nzTitle]="restaurant.name"
+          [nzDescription]="restaurant.cuisine">
+        </nz-list-item-meta>
+        <nz-tag nzColor="gold">★ {{ restaurant.rating }}</nz-tag>
+        <nz-tag nzColor="blue">{{ '$'.repeat(restaurant.priceLevel) }}</nz-tag>
+      </nz-list-item>
+    </ng-template>
+
+    @if (topRated().length > 0) {
+      <h3>⭐ Top Rated</h3>
+      <ul>
+        @for (r of topRated(); track r.id) {
+          <li>{{ r.name }} — {{ r.rating }}</li>
+        }
+      </ul>
     }
+
+  </nz-spin>
+</div>
