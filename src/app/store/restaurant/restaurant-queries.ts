@@ -2,6 +2,7 @@ import { Inject, Injectable } from "@angular/core"
 import { createSelector, Selector } from "@ngxs/store"
 import { Restaurant } from "./restaurant.model"
 import { RestaurantState } from "./restaurants.state"
+import { UserState } from "../user.stste";
 
 @Injectable({ providedIn: 'root' })
 export class RestaurantQueries {
@@ -30,5 +31,20 @@ export class RestaurantQueries {
                 list.filter(r => r.priceLevel >= min && r.priceLevel <= max)
         );
     }
+
+      // ─────── Meta selector — crosses multiple states ───────
+
+  /**
+   * The current user's favourite restaurants — joins restaurant data
+   * with the user's favourite-id list.
+   */
+  @Selector([RestaurantState.list, UserState.favouriteIds])
+  static favouriteRestaurants(
+    restaurants: Restaurant[],
+    favouriteIds: number[]
+  ): Restaurant[] {
+    return restaurants.filter(r => favouriteIds.includes(r.id));
+  }
+
 
 }
