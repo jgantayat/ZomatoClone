@@ -1,1 +1,65 @@
-<p>restaurant-dashboard works!</p>
+<!-- src/app/features/restaurants/restaurant-dashboard.component.html -->
+
+<div nz-row [nzGutter]="16" class="dashboard">
+
+  <div nz-col [nzSpan]="6">
+    <nz-card>
+      <nz-statistic
+        [nzValue]="vm.count()"
+        nzTitle="Total Restaurants">
+      </nz-statistic>
+    </nz-card>
+  </div>
+
+  <div nz-col [nzSpan]="6">
+    <nz-card>
+      <nz-statistic
+        [nzValue]="vm.expensive().length"
+        nzTitle="Expensive (Price ≥ 4)"
+        [nzValueStyle]="{ color: '#cf1322' }">
+      </nz-statistic>
+    </nz-card>
+  </div>
+
+  <div nz-col [nzSpan]="6">
+    <nz-card>
+      <nz-statistic
+        [nzValue]="vm.topRated().length"
+        nzTitle="Top Rated (≥ 4.5)"
+        [nzValueStyle]="{ color: '#3f8600' }">
+      </nz-statistic>
+    </nz-card>
+  </div>
+
+  <div nz-col [nzSpan]="6">
+    <nz-card>
+      <nz-statistic
+        [nzValue]="vm.favourites().length"
+        nzTitle="My Favourites">
+      </nz-statistic>
+    </nz-card>
+  </div>
+
+  <div nz-col [nzSpan]="12">
+    <nz-card nzTitle="Italian Restaurants">
+      @for (r of italian(); track r.id) {
+        <p>{{ r.name }} — ★ {{ r.rating }}</p>
+      }
+    </nz-card>
+  </div>
+
+  <div nz-col [nzSpan]="12">
+    <nz-card nzTitle="Cheap Eats (Price 1-2)">
+      @for (r of cheap(); track r.id) {
+        <p>{{ r.name }} — {{ r.cuisine }}</p>
+      }
+    </nz-card>
+  </div>
+
+  <div nz-col [nzSpan]="24">
+    <nz-card>
+      <p>{{ vm.summary().message }}</p>
+    </nz-card>
+  </div>
+
+</div>
